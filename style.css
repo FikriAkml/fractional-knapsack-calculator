@@ -1,0 +1,1203 @@
+html {
+  scroll-behavior: smooth;
+}
+
+.fractional-knapsack {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  align-items: flex-start;
+  position: relative;
+  background-color: #f6f7f9;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.fractional-knapsack .navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 80px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+  background-color: #ffffff;
+}
+
+.fractional-knapsack .fraction {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-Bold", Helvetica;
+  font-weight: 700;
+  color: #087f73;
+  font-size: 26px;
+  letter-spacing: 0;
+  line-height: 37.7px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .navigation-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 32px;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.fractional-knapsack .text-wrapper {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 600;
+  color: #087f73;
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 20.3px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .div {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  color: #65767d;
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 20.3px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .learning-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  position: relative;
+  flex: 0 0 auto;
+  background-color: #eef5f5;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.fractional-knapsack .text-wrapper-2 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 600;
+  color: #65767d;
+  font-size: 10px;
+  letter-spacing: 0;
+  line-height: 14.5px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .introduction {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 38px 80px 30px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.fractional-knapsack .algorithm-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.fractional-knapsack .text-wrapper-3 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-Bold", Helvetica;
+  font-weight: 700;
+  color: #087f73;
+  font-size: 11px;
+  letter-spacing: 0;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .text-wrapper-4 {
+  margin-top: -1px;
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  color: #65767d;
+  font-size: 11px;
+  line-height: 16px;
+  position: relative;
+  width: fit-content;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .text-wrapper-5 {
+  position: relative;
+  width: fit-content;
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 600;
+  color: #132d32;
+  font-size: 36px;
+  letter-spacing: 0;
+  line-height: 52.2px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .p {
+  position: relative;
+  width: fit-content;
+  font-family: "Inter-Regular", Helvetica, sans-serif;
+  font-weight: 400;
+  color: #65767d;
+  font-size: 15px;
+  letter-spacing: 0;
+  line-height: 21.8px;
+}
+
+.fractional-knapsack .calculator-workspace {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 0px 80px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.fractional-knapsack .problem-setup {
+  display: flex;
+  flex-direction: column;
+  flex: 1.49;
+  min-width: 0;
+  max-width: 752px;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 28px;
+  position: relative;
+  background-color: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid;
+  border-color: #dfe7ea;
+}
+
+.fractional-knapsack .div-2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.fractional-knapsack .input-title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  position: relative;
+  flex: 1;
+  flex-grow: 1;
+}
+
+.fractional-knapsack .text-wrapper-6 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 600;
+  color: #132d32;
+  font-size: 20px;
+  letter-spacing: 0;
+  line-height: 29px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .text-wrapper-7 {
+  position: relative;
+  width: fit-content;
+  font-family: "Inter-Regular", Helvetica, sans-serif;
+  font-weight: 400;
+  color: #65767d;
+  font-size: 13px;
+  letter-spacing: 0;
+  line-height: 18.9px;
+}
+
+.fractional-knapsack .div-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  position: relative;
+  flex: 0 0 auto;
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid;
+  border-color: #dfe7ea;
+}
+
+.fractional-knapsack .text-wrapper-8 {
+  position: relative;
+  width: fit-content;
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 600;
+  color: #087f73;
+  font-size: 13px;
+  letter-spacing: 0;
+  line-height: 18.9px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .knapsack-capacity {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+  background-color: #f5f8f9;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.fractional-knapsack .div-3 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  position: relative;
+  flex: 1;
+  flex-grow: 1;
+}
+
+.fractional-knapsack .text-wrapper-9 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 600;
+  color: #132d32;
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 20.3px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .text-wrapper-10 {
+  position: relative;
+  width: fit-content;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #65767d;
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 17.4px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .capacity-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  position: relative;
+  flex: 0 0 auto;
+  background-color: #ffffff;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid;
+  border-color: #dfe7ea;
+  cursor: text;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fractional-knapsack .capacity-input:focus-within {
+  border-color: #087f73;
+  box-shadow: 0 0 0 3px rgba(8, 127, 115, 0.12);
+}
+
+.fractional-knapsack .capacity-field {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 72px;
+  text-align: right;
+  padding: 0;
+}
+
+.fractional-knapsack .text-wrapper-11 {
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 23.2px;
+  position: relative;
+  width: fit-content;
+  color: #132d32;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .items-table {
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+}
+
+.fractional-knapsack .column-labels {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.95fr) 32px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+  background-color: #f5f8f9;
+  border-radius: 6px 6px 0 0;
+}
+
+.fractional-knapsack .text-wrapper-12 {
+  position: relative;
+  width: auto;
+  margin-top: -1px;
+  font-family: "Inter-SemiBold", Helvetica, sans-serif;
+  font-weight: 600;
+  color: #65767d;
+  font-size: 10px;
+  letter-spacing: 0;
+  line-height: 14.5px;
+}
+
+.fractional-knapsack .text-wrapper-13 {
+  position: relative;
+  width: auto;
+  margin-top: -1px;
+  font-family: "Inter-SemiBold", Helvetica, sans-serif;
+  font-weight: 600;
+  color: #65767d;
+  font-size: 10px;
+  letter-spacing: 0;
+  line-height: 14.5px;
+}
+
+.fractional-knapsack .col-action-spacer {
+  width: 32px;
+}
+
+.fractional-knapsack .items-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.fractional-knapsack .div-4 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.95fr) 32px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+  border-bottom: 1px solid #f0f4f6;
+}
+
+.fractional-knapsack .div-4:last-child {
+  border-bottom: none;
+}
+
+.fractional-knapsack .div-wrapper-2 {
+  display: flex;
+  width: 100%;
+  height: 44px;
+  align-items: center;
+  padding: 0px 10px 0px 12px;
+  position: relative;
+  background-color: #ffffff;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid;
+  border-color: #dfe7ea;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.fractional-knapsack .div-wrapper-2:focus-within {
+  border-color: #087f73;
+  box-shadow: 0 0 0 3px rgba(8, 127, 115, 0.12);
+}
+
+.fractional-knapsack .item-input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0;
+}
+
+.fractional-knapsack .div-wrapper-3 {
+  display: flex;
+  width: 100%;
+  height: 44px;
+  align-items: center;
+  padding: 0px 0px 0px 12px;
+  position: relative;
+}
+
+.fractional-knapsack .text-wrapper-15 {
+  position: relative;
+  width: fit-content;
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 600;
+  color: #087f73;
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 20.3px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .div-5 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.fractional-knapsack .add-item {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 600;
+  color: #087f73;
+  font-size: 13px;
+  letter-spacing: 0;
+  line-height: 18.9px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .divider {
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  height: 1px;
+  background-color: #dfe7ea;
+}
+
+.fractional-knapsack .calculate-solution {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 18px;
+  position: relative;
+  flex: 1;
+  flex-grow: 1;
+  background-color: #087f73;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.fractional-knapsack .calculate-solution-2 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 600;
+  color: #ffffff;
+  font-size: 13px;
+  letter-spacing: 0;
+  line-height: 18.9px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .text-wrapper-16 {
+  position: relative;
+  width: fit-content;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #65767d;
+  font-size: 11px;
+  letter-spacing: 0;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .text-wrapper-14 {
+  position: relative;
+  width: 100%;
+  font-family: "Inter-Regular", Helvetica, sans-serif;
+  font-weight: 400;
+  color: #132d32;
+  font-size: 14px;
+  letter-spacing: 0;
+  line-height: 20.3px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .optimal-solution {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 340px;
+  max-width: 504px;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 28px;
+  position: relative;
+  background-color: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid;
+  border-color: #dfe7ea;
+}
+
+.fractional-knapsack .calculated-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  position: relative;
+  flex: 0 0 auto;
+  background-color: #e8f5ee;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.fractional-knapsack .text-wrapper-17 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  color: #28734f;
+  font-size: 11px;
+  letter-spacing: 0;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .maximum-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 22px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+  background-color: #eaf6f3;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.fractional-knapsack .text-wrapper-18 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 600;
+  color: #087f73;
+  font-size: 10px;
+  letter-spacing: 0;
+  line-height: 14.5px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .total-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.fractional-knapsack .text-wrapper-19 {
+  margin-top: -1px;
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 600;
+  font-size: 48px;
+  line-height: 69.6px;
+  position: relative;
+  width: fit-content;
+  color: #132d32;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .solution-metrics {
+  gap: 24px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.fractional-knapsack .text-wrapper-20 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #65767d;
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 17.4px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .text-wrapper-21 {
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 600;
+  color: #132d32;
+  font-size: 19px;
+  line-height: 27.6px;
+  position: relative;
+  width: fit-content;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .capacity-utilization {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.fractional-knapsack .text-wrapper-22 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 600;
+  color: #087f73;
+  font-size: 11px;
+  letter-spacing: 0;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .item-weight {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  height: 12px;
+  flex: 0 0 auto;
+  background-color: #eef5f5;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.fractional-knapsack .capacity-segment {
+  height: 12px;
+  border-radius: 3px;
+  transition: width 0.25s ease;
+  min-width: 4px;
+}
+
+.fractional-knapsack .selected-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.fractional-knapsack .item-color-bar {
+  width: 8px;
+  height: 32px;
+  position: relative;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.fractional-knapsack .item-a-allocation {
+  width: 88px;
+  height: 12px;
+  position: relative;
+  background-color: #087f73;
+  border-radius: 3px;
+}
+
+.fractional-knapsack .item-b-allocation {
+  width: 176px;
+  height: 12px;
+  position: relative;
+  background-color: #42ad9c;
+  border-radius: 3px;
+}
+
+.fractional-knapsack .item-c-allocation {
+  width: 178px;
+  height: 12px;
+  position: relative;
+  background-color: #b9dfd4;
+  border-radius: 3px;
+}
+
+.fractional-knapsack .selected-fractions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.fractional-knapsack .div-6 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.fractional-knapsack .item-a-color {
+  width: 8px;
+  height: 32px;
+  position: relative;
+  background-color: #087f73;
+  border-radius: 3px;
+}
+
+.fractional-knapsack .div-7 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  position: relative;
+  flex: 1;
+  flex-grow: 1;
+}
+
+.fractional-knapsack .text-wrapper-23 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 600;
+  color: #132d32;
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 17.4px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .text-wrapper-24 {
+  position: relative;
+  width: fit-content;
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 600;
+  color: #132d32;
+  font-size: 13px;
+  letter-spacing: 0;
+  line-height: 18.9px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .item-b-color {
+  width: 8px;
+  height: 32px;
+  position: relative;
+  background-color: #42ad9c;
+  border-radius: 3px;
+}
+
+.fractional-knapsack .item-c-color {
+  width: 8px;
+  height: 32px;
+  position: relative;
+  background-color: #b9dfd4;
+  border-radius: 3px;
+}
+
+.fractional-knapsack .fractional-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 12px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+  background-color: #f5f8f9;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.fractional-knapsack .text-wrapper-25 {
+  position: relative;
+  align-self: stretch;
+  margin-top: -1px;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #65767d;
+  font-size: 11px;
+  letter-spacing: 0;
+  line-height: 16px;
+}
+
+.fractional-knapsack .algorithm-guide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 32px 80px 28px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.fractional-knapsack .text-wrapper-26 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 600;
+  color: #132d32;
+  font-size: 18px;
+  letter-spacing: 0;
+  line-height: 26.1px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .TIME-COMPLEXITY-o-n {
+  position: relative;
+  width: fit-content;
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  color: #65767d;
+  font-size: 10px;
+  letter-spacing: 0;
+  line-height: 14.5px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .algorithm-steps {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.fractional-knapsack .div-8 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  flex: 1;
+  flex-grow: 1;
+}
+
+.fractional-knapsack .step {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px;
+  position: relative;
+  flex: 0 0 auto;
+  background-color: #e5f0ef;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.fractional-knapsack .text-wrapper-27 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 600;
+  color: #087f73;
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 17.4px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .text-wrapper-28 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-SemiBold", Helvetica;
+  font-weight: 600;
+  color: #132d32;
+  font-size: 13px;
+  letter-spacing: 0;
+  line-height: 18.9px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .text-wrapper-29 {
+  position: relative;
+  align-self: stretch;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #65767d;
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 17.4px;
+}
+
+.fractional-knapsack .footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px 80px 24px;
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  flex: 0 0 auto;
+  background-color: transparent;
+}
+
+.fractional-knapsack .fraction-learn-by {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-Medium", Helvetica;
+  font-weight: 500;
+  color: #65767d;
+  font-size: 12px;
+  letter-spacing: 0;
+  line-height: 17.4px;
+  white-space: nowrap;
+}
+
+.fractional-knapsack .text-wrapper-30 {
+  position: relative;
+  width: fit-content;
+  margin-top: -1px;
+  font-family: "Inter-Regular", Helvetica;
+  font-weight: 400;
+  color: #65767d;
+  font-size: 11px;
+  letter-spacing: 0;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+
+/* Interactive controls & feedback */
+.fractional-knapsack .nav-link {
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.fractional-knapsack .nav-link:hover {
+  color: #087f73;
+}
+
+.fractional-knapsack .btn-primary,
+.fractional-knapsack .btn-secondary,
+.fractional-knapsack .btn-text {
+  cursor: pointer;
+  font-family: inherit;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, transform 0.08s ease;
+}
+
+.fractional-knapsack .btn-primary {
+  border: none;
+}
+
+.fractional-knapsack .btn-primary:hover {
+  background-color: #066a60;
+}
+
+.fractional-knapsack .btn-primary:active {
+  transform: translateY(1px);
+}
+
+.fractional-knapsack .btn-secondary:hover {
+  background-color: #f5f8f9;
+  border-color: #c5d4d9;
+}
+
+.fractional-knapsack .btn-secondary:active {
+  transform: translateY(1px);
+}
+
+.fractional-knapsack .btn-text {
+  background: transparent;
+  border: none;
+  padding: 4px 2px;
+}
+
+.fractional-knapsack .btn-text:hover {
+  color: #065f56;
+  text-decoration: underline;
+}
+
+.fractional-knapsack .remove-item-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #8b9ba1;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.fractional-knapsack .remove-item-btn:hover:not(:disabled) {
+  background-color: #fdf2f2;
+  border-color: #f3c8c8;
+  color: #c0392b;
+}
+
+.fractional-knapsack .remove-item-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.fractional-knapsack .input-error {
+  border-color: #d9534f !important;
+  background-color: #fff9f9 !important;
+}
+
+.fractional-knapsack .feedback-error {
+  color: #c0392b;
+  font-weight: 500;
+}
+
+.fractional-knapsack .calculated-status.status-pending {
+  background-color: #fff7e6;
+}
+
+.fractional-knapsack .calculated-status.status-pending .text-wrapper-17 {
+  color: #9c6500;
+}
+
+.fractional-knapsack .calculated-status.status-error {
+  background-color: #fdecec;
+}
+
+.fractional-knapsack .calculated-status.status-error .text-wrapper-17 {
+  color: #b42318;
+}
+
+.fractional-knapsack .empty-selection {
+  font-family: "Inter-Regular", Helvetica, sans-serif;
+  font-size: 12px;
+  color: #65767d;
+  line-height: 18px;
+}
+
+.fractional-knapsack .text-wrapper-16 {
+  white-space: normal;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1120px) {
+  .fractional-knapsack .navigation,
+  .fractional-knapsack .introduction,
+  .fractional-knapsack .calculator-workspace,
+  .fractional-knapsack .algorithm-guide,
+  .fractional-knapsack .footer {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .fractional-knapsack .calculator-workspace {
+    flex-direction: column;
+  }
+
+  .fractional-knapsack .problem-setup,
+  .fractional-knapsack .optimal-solution {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .fractional-knapsack .algorithm-steps {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 680px) {
+  .fractional-knapsack .navigation {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .fractional-knapsack .introduction,
+  .fractional-knapsack .calculator-workspace,
+  .fractional-knapsack .algorithm-guide,
+  .fractional-knapsack .footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .fractional-knapsack .text-wrapper-5 {
+    font-size: 28px;
+    line-height: 38px;
+    white-space: normal;
+  }
+
+  .fractional-knapsack .knapsack-capacity,
+  .fractional-knapsack .div-2 {
+    flex-wrap: wrap;
+  }
+
+  .fractional-knapsack .column-labels,
+  .fractional-knapsack .div-4 {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.9fr) 28px;
+    gap: 8px;
+    padding: 10px 8px;
+  }
+
+  .fractional-knapsack .footer {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

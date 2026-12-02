@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8" />
+  <title>Fractional Knapsack Calculator</title>
+  <link rel="stylesheet" href="globals.css" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="fractional-knapsack">
+    <nav class="navigation">
+      <div class="fraction">Greedy Algorithms</div>
+      <div class="navigation-links">
+        <a href="#calculator" class="text-wrapper nav-link" id="nav-calculator">Calculator</a>
+        <a href="#how-it-works" class="div nav-link" id="nav-how-it-works">How it works</a>
+      </div>
+      <div class="learning-tool">
+        <div class="text-wrapper-2">ALGORITHM EXPLORER</div>
+      </div>
+    </nav>
+
+    <section class="introduction">
+      <div class="algorithm-category">
+        <div class="text-wrapper-3">GREEDY ALGORITHMS</div>
+        <div class="text-wrapper-4">/&nbsp;&nbsp;01</div>
+      </div>
+      <h1 class="text-wrapper-5">Fractional knapsack calculator</h1>
+      <p class="p">Make the most of every unit. Add your items, set a capacity, and explore the optimal selection.</p>
+    </section>
+
+    <main class="calculator-workspace" id="calculator">
+      <section class="problem-setup" aria-label="Problem setup">
+        <div class="div-2">
+          <div class="input-title">
+            <h2 class="text-wrapper-6">Your items</h2>
+            <p class="text-wrapper-7">Enter a value and weight for each item. Decimals and fractions (e.g. 2/3) are supported.</p>
+          </div>
+          <button type="button" class="div-wrapper btn-secondary" id="load-example-btn">
+            <span class="text-wrapper-8">Load example</span>
+          </button>
+        </div>
+
+        <div class="knapsack-capacity">
+          <div class="div-3">
+            <label class="text-wrapper-9" for="capacity-input">Knapsack capacity</label>
+            <p class="text-wrapper-10">Maximum weight your bag can hold</p>
+          </div>
+          <label class="capacity-input" for="capacity-input" id="capacity-input-box">
+            <input
+              type="text"
+              inputmode="decimal"
+              id="capacity-input"
+              class="text-wrapper-11 capacity-field"
+              value="50"
+              placeholder="0"
+              aria-label="Knapsack capacity in units"
+            />
+            <span class="text-wrapper-10">units</span>
+          </label>
+        </div>
+
+        <div class="items-table">
+          <div class="column-labels">
+            <div class="text-wrapper-12">ITEM</div>
+            <div class="text-wrapper-12">VALUE</div>
+            <div class="text-wrapper-12">WEIGHT</div>
+            <div class="text-wrapper-13">VALUE / WEIGHT</div>
+            <div class="col-action-spacer" aria-hidden="true"></div>
+          </div>
+          <div class="items-list" id="items-list"></div>
+        </div>
+
+        <div class="div-5">
+          <button type="button" class="add-item btn-text" id="add-item-btn">+&nbsp;&nbsp;Add item</button>
+          <div class="text-wrapper-10" id="items-count">3 items</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="div-2">
+          <button type="button" class="calculate-solution btn-primary" id="calculate-btn">
+            <span class="calculate-solution-2">Calculate solution&nbsp;&nbsp;→</span>
+          </button>
+          <button type="button" class="div-wrapper btn-secondary" id="reset-btn">
+            <span class="text-wrapper-8">Reset</span>
+          </button>
+        </div>
+
+        <p class="text-wrapper-16" id="form-feedback">Items can be divided. Values and weights must be greater than 0.</p>
+      </section>
+
+      <section class="optimal-solution" aria-label="Optimal solution">
+        <div class="div-5">
+          <h2 class="text-wrapper-6">Optimal solution</h2>
+          <div class="calculated-status" id="solution-status">
+            <div class="text-wrapper-17" id="solution-status-text">Calculated</div>
+          </div>
+        </div>
+
+        <div class="maximum-value">
+          <div class="text-wrapper-18">MAXIMUM TOTAL VALUE</div>
+          <div class="total-value">
+            <div class="text-wrapper-19" id="total-value">240</div>
+            <div class="text-wrapper-7" id="total-value-unit">value</div>
+          </div>
+          <p class="text-wrapper-10" id="total-value-caption">The best value within your capacity.</p>
+        </div>
+
+        <div class="solution-metrics">
+          <div class="div-3">
+            <div class="text-wrapper-20">Weight used</div>
+            <div class="text-wrapper-21" id="weight-used">50 / 50</div>
+          </div>
+          <div class="div-3">
+            <div class="text-wrapper-20">Items selected</div>
+            <div class="text-wrapper-21" id="items-selected">3 of 3</div>
+          </div>
+        </div>
+
+        <div class="capacity-utilization">
+          <div class="div-5">
+            <div class="text-wrapper-4">Capacity used</div>
+            <div class="text-wrapper-22" id="capacity-percent">100%</div>
+          </div>
+          <div class="item-weight" id="capacity-bar"></div>
+        </div>
+
+        <div class="selected-fractions">
+          <p class="text-wrapper-9">What goes in the bag</p>
+          <div class="selected-items-list" id="selected-items-list"></div>
+        </div>
+
+        <div class="fractional-item" id="fractional-callout">
+          <p class="text-wrapper-25" id="fractional-note">Take ⅔ of Item C to fill the remaining 20 units.</p>
+        </div>
+      </section>
+    </main>
+
+    <section class="algorithm-guide" id="how-it-works">
+      <div class="div-5">
+        <p class="text-wrapper-26">A greedy approach. An optimal result.</p>
+        <div class="TIME-COMPLEXITY-o-n">TIME COMPLEXITY&nbsp;&nbsp;O(n log n)</div>
+      </div>
+      <div class="algorithm-steps">
+        <div class="div-8">
+          <div class="step">
+            <div class="text-wrapper-27">01</div>
+          </div>
+          <div class="div-3">
+            <div class="text-wrapper-28">Rank by value</div>
+            <p class="text-wrapper-29">Sort items by value ÷ weight, highest first.</p>
+          </div>
+        </div>
+        <div class="div-8">
+          <div class="step">
+            <div class="text-wrapper-27">02</div>
+          </div>
+          <div class="div-3">
+            <div class="text-wrapper-28">Choose the best</div>
+            <p class="text-wrapper-29">Take each item while there is room in the bag.</p>
+          </div>
+        </div>
+        <div class="div-8">
+          <div class="step">
+            <div class="text-wrapper-27">03</div>
+          </div>
+          <div class="div-3">
+            <div class="text-wrapper-28">Fill the remaining space</div>
+            <p class="text-wrapper-29">Take a fraction of the next item to reach capacity.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="fraction-learn-by">fraction.&nbsp;&nbsp;/&nbsp;&nbsp;Learn by solving.</div>
+      <p class="text-wrapper-30">Fractional knapsack · Greedy algorithm</p>
+    </footer>
+  </div>
+</body>
+</html>
