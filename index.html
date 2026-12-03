@@ -1,183 +1,376 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta charset="utf-8" />
-  <title>Fractional Knapsack Calculator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Kalkulator Fractional Knapsack untuk menghitung kombinasi barang dengan total nilai tertinggi menggunakan algoritma greedy." />
+  <title>Kalkulator Fractional Knapsack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="globals.css" />
   <link rel="stylesheet" href="style.css" />
   <script src="script.js" defer></script>
 </head>
 <body>
-  <div class="fractional-knapsack">
-    <nav class="navigation">
-      <div class="fraction">Greedy Algorithms</div>
-      <div class="navigation-links">
-        <a href="#calculator" class="text-wrapper nav-link" id="nav-calculator">Calculator</a>
-        <a href="#how-it-works" class="div nav-link" id="nav-how-it-works">How it works</a>
-      </div>
-      <div class="learning-tool">
-        <div class="text-wrapper-2">ALGORITHM EXPLORER</div>
-      </div>
-    </nav>
+  <a href="#kalkulator" class="skip-link">Langsung ke kalkulator</a>
 
-    <section class="introduction">
-      <div class="algorithm-category">
-        <div class="text-wrapper-3">GREEDY ALGORITHMS</div>
-        <div class="text-wrapper-4">/&nbsp;&nbsp;01</div>
+  <div class="app-shell">
+    <!-- Top Sticky Navigation -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <a href="#kalkulator" class="nav-link is-active" id="nav-calculator" aria-current="page">Kalkulator</a>
+          <a href="#langkah-greedy" class="nav-link" id="nav-trace">Langkah Greedy</a>
+          <a href="#cara-kerja" class="nav-link" id="nav-how-it-works">Cara Kerja</a>
+        </nav>
       </div>
-      <h1 class="text-wrapper-5">Fractional knapsack calculator</h1>
-      <p class="p">Make the most of every unit. Add your items, set a capacity, and explore the optimal selection.</p>
+    </header>
+
+    <!-- Hero / Introduction -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-badge">ALGORITMA GREEDY</span>
+            <span class="eyebrow-divider" aria-hidden="true">/</span>
+            <span class="eyebrow-index">O(n log n)</span>
+          </div>
+          <h1 class="hero-title">Kalkulator Fractional Knapsack</h1>
+          <p class="hero-subtitle">
+            Masukkan daftar barang beserta nilai dan beratnya, lalu atur kapasitas tas untuk menghitung total nilai tertinggi. Barang boleh dibagi sebagian jika sisa ruang tidak mencukupi.
+          </p>
+        </div>
+      </div>
     </section>
 
-    <main class="calculator-workspace" id="calculator">
-      <section class="problem-setup" aria-label="Problem setup">
-        <div class="div-2">
-          <div class="input-title">
-            <h2 class="text-wrapper-6">Your items</h2>
-            <p class="text-wrapper-7">Enter a value and weight for each item. Decimals and fractions (e.g. 2/3) are supported.</p>
+    <!-- Main Calculator Workspace -->
+    <main class="workspace-section" id="kalkulator">
+      <div class="container workspace-grid">
+        <!-- Left Panel: Problem Setup -->
+        <section class="card setup-card" aria-labelledby="setup-heading">
+          <div class="card-header">
+            <div class="card-heading-group">
+              <h2 class="card-title" id="setup-heading">Daftar Barang &amp; Kapasitas</h2>
+              <p class="card-subtitle">Masukkan nilai dan berat tiap barang. Mendukung desimal (titik/koma) serta pecahan seperti <code class="inline-code">2/3</code>.</p>
+            </div>
           </div>
-          <button type="button" class="div-wrapper btn-secondary" id="load-example-btn">
-            <span class="text-wrapper-8">Load example</span>
-          </button>
-        </div>
 
-        <div class="knapsack-capacity">
-          <div class="div-3">
-            <label class="text-wrapper-9" for="capacity-input">Knapsack capacity</label>
-            <p class="text-wrapper-10">Maximum weight your bag can hold</p>
+          <!-- Quick Presets Bar -->
+          <div class="preset-bar" role="group" aria-label="Pilih contoh kasus cepat">
+            <span class="preset-label">Contoh cepat:</span>
+            <div class="preset-chips">
+              <button type="button" class="chip-btn is-selected" data-preset="classic" id="preset-classic">
+                Klasik (3 barang)
+              </button>
+              <button type="button" class="chip-btn" data-preset="fraction" id="preset-fraction">
+                Input Pecahan
+              </button>
+              <button type="button" class="chip-btn" data-preset="overflow" id="preset-overflow">
+                Banyak Barang (5)
+              </button>
+              <button type="button" class="chip-btn" data-preset="fitall" id="preset-fitall">
+                Semua Muat
+              </button>
+            </div>
           </div>
-          <label class="capacity-input" for="capacity-input" id="capacity-input-box">
-            <input
-              type="text"
-              inputmode="decimal"
-              id="capacity-input"
-              class="text-wrapper-11 capacity-field"
-              value="50"
-              placeholder="0"
-              aria-label="Knapsack capacity in units"
-            />
-            <span class="text-wrapper-10">units</span>
-          </label>
-        </div>
 
-        <div class="items-table">
-          <div class="column-labels">
-            <div class="text-wrapper-12">ITEM</div>
-            <div class="text-wrapper-12">VALUE</div>
-            <div class="text-wrapper-12">WEIGHT</div>
-            <div class="text-wrapper-13">VALUE / WEIGHT</div>
-            <div class="col-action-spacer" aria-hidden="true"></div>
+          <!-- Focusable Error Summary (hidden when valid) -->
+          <div class="error-summary" id="error-summary" role="alert" tabindex="-1" hidden>
+            <div class="error-summary-header">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" x2="12" y1="8" y2="12" />
+                <line x1="12" x2="12.01" y1="16" y2="16" />
+              </svg>
+              <h3 class="error-summary-title" id="error-summary-title">Periksa kembali input berikut</h3>
+            </div>
+            <ul class="error-summary-list" id="error-summary-list"></ul>
           </div>
-          <div class="items-list" id="items-list"></div>
-        </div>
 
-        <div class="div-5">
-          <button type="button" class="add-item btn-text" id="add-item-btn">+&nbsp;&nbsp;Add item</button>
-          <div class="text-wrapper-10" id="items-count">3 items</div>
-        </div>
-
-        <div class="divider"></div>
-
-        <div class="div-2">
-          <button type="button" class="calculate-solution btn-primary" id="calculate-btn">
-            <span class="calculate-solution-2">Calculate solution&nbsp;&nbsp;→</span>
-          </button>
-          <button type="button" class="div-wrapper btn-secondary" id="reset-btn">
-            <span class="text-wrapper-8">Reset</span>
-          </button>
-        </div>
-
-        <p class="text-wrapper-16" id="form-feedback">Items can be divided. Values and weights must be greater than 0.</p>
-      </section>
-
-      <section class="optimal-solution" aria-label="Optimal solution">
-        <div class="div-5">
-          <h2 class="text-wrapper-6">Optimal solution</h2>
-          <div class="calculated-status" id="solution-status">
-            <div class="text-wrapper-17" id="solution-status-text">Calculated</div>
+          <!-- Capacity Control -->
+          <div class="capacity-panel" id="capacity-panel">
+            <div class="capacity-meta">
+              <label class="field-label" for="capacity-input">
+                Kapasitas Tas (Knapsack) <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <p class="field-helper" id="capacity-helper">Berat maksimum yang dapat ditampung oleh tas.</p>
+              <p class="field-error" id="capacity-error" role="status" hidden></p>
+            </div>
+            <div class="capacity-control">
+              <div class="input-box capacity-input-box" id="capacity-input-box">
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  id="capacity-input"
+                  class="text-input capacity-field mono-num"
+                  value="50"
+                  placeholder="0"
+                  autocomplete="off"
+                  aria-required="true"
+                  aria-describedby="capacity-helper capacity-error"
+                />
+                <span class="input-unit">satuan</span>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <div class="maximum-value">
-          <div class="text-wrapper-18">MAXIMUM TOTAL VALUE</div>
-          <div class="total-value">
-            <div class="text-wrapper-19" id="total-value">240</div>
-            <div class="text-wrapper-7" id="total-value-unit">value</div>
+          <!-- Items Table -->
+          <div class="items-section">
+            <div class="items-table-head" aria-hidden="true">
+              <div class="col-label">Nama Barang</div>
+              <div class="col-label">Nilai (Profit)</div>
+              <div class="col-label">Berat</div>
+              <div class="col-label col-ratio" title="Rasio Nilai dibagi Berat">Rasio (N/B)</div>
+              <div class="col-label col-action">Aksi</div>
+            </div>
+            <div class="items-list" id="items-list" role="list" aria-label="Daftar barang"></div>
           </div>
-          <p class="text-wrapper-10" id="total-value-caption">The best value within your capacity.</p>
-        </div>
 
-        <div class="solution-metrics">
-          <div class="div-3">
-            <div class="text-wrapper-20">Weight used</div>
-            <div class="text-wrapper-21" id="weight-used">50 / 50</div>
+          <!-- Row Footer: Add Item & Live Count -->
+          <div class="items-footer">
+            <button type="button" class="btn btn-ghost" id="add-item-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" x2="12" y1="5" y2="19" />
+                <line x1="5" x2="19" y1="12" y2="12" />
+              </svg>
+              <span>Tambah Barang</span>
+            </button>
+            <div class="items-meta-right">
+              <label class="auto-calc-toggle" for="auto-calc-checkbox">
+                <input type="checkbox" id="auto-calc-checkbox" checked />
+                <span class="toggle-track" aria-hidden="true"></span>
+                <span class="toggle-text">Hitung otomatis</span>
+              </label>
+              <span class="items-count-badge" id="items-count" aria-live="polite">3 barang</span>
+            </div>
           </div>
-          <div class="div-3">
-            <div class="text-wrapper-20">Items selected</div>
-            <div class="text-wrapper-21" id="items-selected">3 of 3</div>
+
+          <div class="divider" role="separator"></div>
+
+          <!-- Primary & Secondary Actions -->
+          <div class="actions-bar">
+            <button type="button" class="btn btn-primary calculate-btn" id="calculate-btn">
+              <span>Hitung Solusi Optimal</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+            <button type="button" class="btn btn-secondary" id="reset-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <span>Reset</span>
+            </button>
           </div>
-        </div>
 
-        <div class="capacity-utilization">
-          <div class="div-5">
-            <div class="text-wrapper-4">Capacity used</div>
-            <div class="text-wrapper-22" id="capacity-percent">100%</div>
+          <p class="form-hint" id="form-feedback" aria-live="polite">
+            Barang dapat dipecah menjadi bagian lebih kecil. Nilai dan berat harus lebih dari 0. Tekan <kbd class="kbd">Enter</kbd> untuk langsung menghitung.
+          </p>
+        </section>
+
+        <!-- Right Panel: Optimal Solution -->
+        <aside class="card solution-card" aria-labelledby="solution-heading">
+          <div class="card-header solution-header">
+            <h2 class="card-title" id="solution-heading">Solusi Optimal</h2>
+            <div class="status-badge" id="solution-status" role="status" aria-live="polite">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="solution-status-text">Terhitung</span>
+            </div>
           </div>
-          <div class="item-weight" id="capacity-bar"></div>
-        </div>
 
-        <div class="selected-fractions">
-          <p class="text-wrapper-9">What goes in the bag</p>
-          <div class="selected-items-list" id="selected-items-list"></div>
-        </div>
+          <!-- Hero Metric: Max Total Value -->
+          <div class="hero-metric" id="hero-metric">
+            <div class="hero-metric-label">TOTAL NILAI MAKSIMUM</div>
+            <div class="hero-metric-value-row">
+              <span class="hero-metric-number mono-num" id="total-value">240</span>
+              <span class="hero-metric-unit" id="total-value-unit">poin nilai</span>
+            </div>
+            <p class="hero-metric-caption" id="total-value-caption">Total nilai tertinggi sesuai kapasitas tas.</p>
+          </div>
 
-        <div class="fractional-item" id="fractional-callout">
-          <p class="text-wrapper-25" id="fractional-note">Take ⅔ of Item C to fill the remaining 20 units.</p>
-        </div>
-      </section>
+          <!-- Secondary KPIs -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-label">Berat Terpakai</span>
+              <span class="kpi-value mono-num" id="weight-used">50 / 50</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label">Barang Dipilih</span>
+              <span class="kpi-value mono-num" id="items-selected">3 dari 3</span>
+            </div>
+          </div>
+
+          <!-- Interactive Capacity Utilization Bar -->
+          <div class="utilization-block">
+            <div class="utilization-header">
+              <span class="section-label">Penggunaan Kapasitas Tas</span>
+              <span class="utilization-percent mono-num" id="capacity-percent">100%</span>
+            </div>
+            <div
+              class="capacity-bar-track"
+              id="capacity-bar"
+              role="group"
+              aria-label="Diagram batang penggunaan kapasitas tas"
+            ></div>
+            <div class="bar-tooltip" id="bar-tooltip" aria-live="polite">
+              Arahkan kursor atau fokus pada segmen untuk melihat rincian tiap barang.
+            </div>
+          </div>
+
+          <!-- Selected Items Breakdown -->
+          <div class="selection-block">
+            <div class="selection-header">
+              <h3 class="section-label">Isi Tas Optimal</h3>
+              <span class="selection-sub">Diurutkan sesuai prioritas greedy</span>
+            </div>
+            <div class="selected-items-list" id="selected-items-list" role="list"></div>
+          </div>
+
+          <!-- Fractional Decision Callout -->
+          <div class="callout-box" id="fractional-callout">
+            <span class="callout-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4" />
+                <path d="M12 8h.01" />
+              </svg>
+            </span>
+            <p class="callout-text" id="fractional-note">
+              Ambil ⅔ bagian dari Barang C untuk mengisi sisa kapasitas sebesar 20 satuan.
+            </p>
+          </div>
+        </aside>
+      </div>
     </main>
 
-    <section class="algorithm-guide" id="how-it-works">
-      <div class="div-5">
-        <p class="text-wrapper-26">A greedy approach. An optimal result.</p>
-        <div class="TIME-COMPLEXITY-o-n">TIME COMPLEXITY&nbsp;&nbsp;O(n log n)</div>
-      </div>
-      <div class="algorithm-steps">
-        <div class="div-8">
-          <div class="step">
-            <div class="text-wrapper-27">01</div>
+    <!-- Interactive Greedy Execution Trace Section -->
+    <section class="trace-section" id="langkah-greedy" aria-labelledby="trace-heading">
+      <div class="container">
+        <div class="card trace-card">
+          <div class="card-header trace-header">
+            <div class="card-heading-group">
+              <h2 class="card-title" id="trace-heading">Jejak Langkah Algoritma Greedy</h2>
+              <p class="card-subtitle">
+                Setiap barang diurutkan dari rasio <strong class="strong-inline">Nilai ÷ Berat</strong> tertinggi ke terendah, lalu dievaluasi satu per satu hingga tas penuh.
+              </p>
+            </div>
+            <span class="complexity-badge mono-num">Urutan Evaluasi · O(n log n)</span>
           </div>
-          <div class="div-3">
-            <div class="text-wrapper-28">Rank by value</div>
-            <p class="text-wrapper-29">Sort items by value ÷ weight, highest first.</p>
-          </div>
-        </div>
-        <div class="div-8">
-          <div class="step">
-            <div class="text-wrapper-27">02</div>
-          </div>
-          <div class="div-3">
-            <div class="text-wrapper-28">Choose the best</div>
-            <p class="text-wrapper-29">Take each item while there is room in the bag.</p>
-          </div>
-        </div>
-        <div class="div-8">
-          <div class="step">
-            <div class="text-wrapper-27">03</div>
-          </div>
-          <div class="div-3">
-            <div class="text-wrapper-28">Fill the remaining space</div>
-            <p class="text-wrapper-29">Take a fraction of the next item to reach capacity.</p>
+
+          <div class="table-scroll" role="region" aria-labelledby="trace-heading" tabindex="0">
+            <table class="trace-table">
+              <thead>
+                <tr>
+                  <th scope="col">Peringkat</th>
+                  <th scope="col">Barang</th>
+                  <th scope="col" class="num-col">Nilai</th>
+                  <th scope="col" class="num-col">Berat</th>
+                  <th scope="col" class="num-col">Rasio (N/B)</th>
+                  <th scope="col">Keputusan Greedy</th>
+                  <th scope="col" class="num-col">Nilai Diperoleh</th>
+                  <th scope="col" class="num-col">Sisa Kapasitas</th>
+                </tr>
+              </thead>
+              <tbody id="trace-table-body"></tbody>
+            </table>
           </div>
         </div>
       </div>
     </section>
 
-    <footer class="footer">
-      <div class="fraction-learn-by">fraction.&nbsp;&nbsp;/&nbsp;&nbsp;Learn by solving.</div>
-      <p class="text-wrapper-30">Fractional knapsack · Greedy algorithm</p>
+    <!-- Algorithm Guide Section -->
+    <section class="guide-section" id="cara-kerja" aria-labelledby="guide-heading">
+      <div class="container">
+        <div class="guide-header">
+          <div>
+            <span class="guide-eyebrow">RINGKASAN ALGORITMA</span>
+            <h2 class="guide-title" id="guide-heading">Cara Kerja Fractional Knapsack</h2>
+          </div>
+          <div class="complexity-pill mono-num">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            Kompleksitas Waktu: O(n log n)
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-card-top">
+              <span class="step-number mono-num">01</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m3 16 4 4 4-4" />
+                  <path d="M7 20V4" />
+                  <path d="M11 4h10" />
+                  <path d="M11 8h7" />
+                  <path d="M11 12h4" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="step-title">Urutkan Berdasarkan Rasio</h3>
+            <p class="step-desc">
+              Hitung rasio <strong>Nilai ÷ Berat</strong> tiap barang, lalu urutkan dari yang tertinggi. Barang dengan nilai per satuan berat terbesar selalu paling menguntungkan.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-card-top">
+              <span class="step-number mono-num">02</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="step-title">Ambil Barang Terbaik</h3>
+            <p class="step-desc">
+              Masukkan barang secara utuh satu per satu selama kapasitas tas yang tersisa masih mencukupi seluruh berat barang tersebut.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-card-top">
+              <span class="step-number mono-num">03</span>
+              <span class="step-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                  <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                </svg>
+              </span>
+            </div>
+            <h3 class="step-title">Isi Sisa Ruang dengan Pecahan</h3>
+            <p class="step-desc">
+              Jika barang berikutnya terlalu berat untuk sisa kapasitas, ambil sebagian (fraksi) barang tersebut tepat sebesar sisa ruang hingga tas terisi 100%.
+            </p>
+          </article>
+        </div>
+
+        <div class="concept-note">
+          <span class="concept-note-badge">Catatan Penting</span>
+          <p>
+            Berbeda dengan <strong>0/1 Knapsack</strong> (yang mensyaratkan barang diambil utuh atau tidak sama sekali dan memerlukan <em>Dynamic Programming</em>), masalah <strong>Fractional Knapsack</strong> selalu dijamin menghasilkan solusi optimal global menggunakan algoritma <em>Greedy</em>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="footer-logo">Kalkulator Fractional Knapsack</span>
+        </div>
+        <p class="footer-meta">Algoritma Greedy · Perhitungan Pecahan Eksak</p>
+      </div>
     </footer>
   </div>
+
+  <!-- Accessible Non-Blocking Toast Region -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
