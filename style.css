@@ -1580,17 +1580,26 @@
 }
 
 @media (max-width: 680px) {
+  .site-header {
+    height: auto;
+    min-height: var(--header-height);
+  }
+
   .header-inner {
     justify-content: center;
+    padding-block: 8px;
   }
 
   .main-nav {
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 4px;
   }
 
   .nav-link {
-    padding: 8px 10px;
-    font-size: 0.84rem;
+    min-height: 36px;
+    padding: 6px 10px;
+    font-size: 0.82rem;
   }
 
   .card {
@@ -1710,5 +1719,163 @@
     right: 16px;
     bottom: 16px;
     max-width: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Multi-Strategy Selector & 3-Strategy Comparison Strip
+   -------------------------------------------------------------------------- */
+.strategy-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.strategy-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 7px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: var(--text-secondary);
+  text-align: center;
+  transition: background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+}
+
+.strategy-tab:hover {
+  color: var(--palette-indigo-deep);
+  background-color: rgba(255, 255, 255, 0.65);
+}
+
+.strategy-tab.is-active {
+  background-color: var(--bg-surface);
+  border-color: var(--brand-primary);
+  color: var(--palette-indigo-deep);
+  box-shadow: var(--shadow-sm);
+}
+
+.strategy-tab-title {
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.strategy-tab-sub {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.strategy-tab.is-active .strategy-tab-sub {
+  color: var(--brand-primary);
+  font-weight: 600;
+}
+
+.strategy-compare-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.compare-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.strategy-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.compare-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-subtle);
+  text-align: left;
+  transition: border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.compare-card:hover {
+  border-color: var(--brand-primary);
+}
+
+.compare-card.is-selected {
+  border-color: var(--brand-primary);
+  background-color: var(--bg-accent-soft);
+}
+
+.compare-card-name {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.compare-card-val {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--palette-indigo-deep);
+}
+
+.compare-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: var(--radius-pill);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.compare-badge-optimal {
+  background-color: var(--brand-primary);
+  color: var(--text-inverse);
+}
+
+.compare-badge-sub {
+  background-color: var(--status-warning-bg);
+  color: var(--status-warning-text);
+}
+
+.trace-table th.is-criterion-col,
+.trace-table td.is-criterion-col {
+  background-color: rgba(55, 48, 170, 0.06);
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .strategy-bar,
+  .strategy-compare-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .strategy-tab {
+    flex-direction: row;
+    justify-content: space-between;
+    padding-inline: 12px;
+    min-height: 40px;
+  }
+
+  .compare-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 }

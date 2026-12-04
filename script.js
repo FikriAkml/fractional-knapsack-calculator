@@ -1,236 +1,5 @@
 "use strict";
 
-/**
- * Aritmetika bilangan rasional (pecahan) eksak berbasis BigInt.
- * Mencegah galat presisi floating-point saat membandingkan rasio greedy dan menjumlahkan nilai.
- */
-function absBigInt(n) {
-  return n < 0n ? -n : n;
-}
-
-function gcdBigInt(a, b) {
-  let x = absBigInt(a);
-  let y = absBigInt(b);
-  while (y !== 0n) {
-    const t = x % y;
-    x = y;
-    y = t;
-  }
-  return x === 0n ? 1n : x;
-}
-
-function formatIndonesianInteger(intStr) {
-  return intStr.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-}
-
-const VULGAR_FRACTIONS = {
-  "1/2": "½",
-  "1/3": "⅓",
-  "2/3": "⅔",
-  "1/4": "¼",
-  "3/4": "¾",
-  "1/5": "⅕",
-  "2/5": "⅖",
-  "3/5": "⅗",
-  "4/5": "⅘",
-  "1/6": "⅙",
-  "5/6": "⅚",
-  "1/8": "⅛",
-  "3/8": "⅜",
-  "5/8": "⅝",
-  "7/8": "⅞"
-};
-
-class Fraction {
-  /**
-   * @param {bigint} num
-   * @param {bigint} den
-   */
-  constructor(num, den = 1n) {
-    if (den === 0n) {
-      throw new Error("Pembagian dengan nol pada Fraction");
-    }
-    if (den < 0n) {
-      num = -num;
-      den = -den;
-    }
-    if (num === 0n) {
-      this.num = 0n;
-      this.den = 1n;
-      return;
-    }
-    const g = gcdBigInt(num, den);
-    this.num = num / g;
-    this.den = den / g;
-  }
-
-  /**
-   * Mem-parsing bilangan bulat, desimal (titik/koma), atau pecahan "a/b" menjadi Fraction eksak.
-   * @param {string} raw
-   * @returns {Fraction|null}
-   */
-  static parse(raw) {
-    if (typeof raw !== "string") return null;
-    const cleaned = raw.trim().replace(/,/g, ".");
-    if (!cleaned) return null;
-
-    if (cleaned.includes("/")) {
-      const parts = cleaned.split("/");
-      if (parts.length !== 2) return null;
-      const top = Fraction.parseDecimal(parts[0].trim());
-      const bottom = Fraction.parseDecimal(parts[1].trim());
-      if (!top || !bottom || bottom.num === 0n) return null;
-      return top.div(bottom);
-    }
-
-    return Fraction.parseDecimal(cleaned);
-  }
-
-  /**
-   * Mem-parsing string desimal/bulat/notasi ilmiah ke Fraction eksak.
-   * @param {string} str
-   * @returns {Fraction|null}
-   */
-  static parseDecimal(str) {
-    const match = /^([+-])?(?:(\d+)(?:\.(\d*))?|\.(\d+))(?:[eE]([+-]?\d+))?$/.exec(str);
-    if (!match) return null;
-
-    const sign = match[1] === "-" ? -1n : 1n;
-    const intPart = match[2] || "0";
-    const fracPart = match[3] || match[4] || "";
-    const exp = match[5] ? parseInt(match[5], 10) : 0;
-
-    if (!Number.isFinite(exp) || Math.abs(exp) > 100) return null;
-
-    const digits = BigInt(intPart + fracPart);
-    const scale = exp - fracPart.length;
-
-    if (scale >= 0) {
-      return new Fraction(sign * digits * (10n ** BigInt(scale)), 1n);
-    }
-    return new Fraction(sign * digits, 10n ** BigInt(-scale));
-  }
-
-  add(other) {
-    return new Fraction(
-      this.num * other.den + other.num * this.den,
-      this.den * other.den
-    );
-  }
-
-  sub(other) {
-    return new Fraction(
-      this.num * other.den - other.num * this.den,
-      this.den * other.den
-    );
-  }
-
-  mul(other) {
-    return new Fraction(this.num * other.num, this.den * other.den);
-  }
-
-  div(other) {
-    if (other.num === 0n) {
-      throw new Error("Pembagian dengan nol");
-    }
-    return new Fraction(this.num * other.den, this.den * other.num);
-  }
-
-  compare(other) {
-    const left = this.num * other.den;
-    const right = other.num * this.den;
-    if (left < right) return -1;
-    if (left > right) return 1;
-    return 0;
-  }
-
-  gtZero() {
-    return this.num > 0n;
-  }
-
-  lte(other) {
-    return this.compare(other) <= 0;
-  }
-
-  eq(other) {
-    return this.num === other.num && this.den === other.den;
-  }
-
-  /**
-   * Format angka standar dengan titik desimal (khusus untuk CSS & atribut numerik).
-   */
-  formatRawDecimal(maxDecimals = 4, fixed = false) {
-    const negative = this.num < 0n;
-    const n = absBigInt(this.num);
-    const d = this.den;
-    const factor = 10n ** BigInt(maxDecimals);
-
-    const scaled = (n * factor * 2n + d) / (2n * d);
-    const intPart = scaled / factor;
-    const fracPart = scaled % factor;
-
-    const signStr = negative && scaled > 0n ? "-" : "";
-
-    if (maxDecimals === 0) {
-      return signStr + intPart.toString();
-    }
-
-    let fracStr = fracPart.toString().padStart(maxDecimals, "0");
-    if (!fixed) {
-      fracStr = fracStr.replace(/0+$/, "");
-      if (!fracStr) return signStr + intPart.toString();
-    }
-    return `${signStr}${intPart.toString()}.${fracStr}`;
-  }
-
-  /**
-   * Format angka sesuai konvensi Bahasa Indonesia (pemisah ribuan '.' dan desimal ',').
-   */
-  formatID(maxDecimals = 2, fixed = false) {
-    const raw = this.formatRawDecimal(maxDecimals, fixed);
-    const isNegative = raw.startsWith("-");
-    const unsigned = isNegative ? raw.slice(1) : raw;
-    const [intPart, fracPart] = unsigned.split(".");
-    const formattedInt = formatIndonesianInteger(intPart);
-    const sign = isNegative ? "-" : "";
-    return fracPart ? `${sign}${formattedInt},${fracPart}` : `${sign}${formattedInt}`;
-  }
-
-  /**
-   * Format rasio nilai/berat (2 desimal, atau hingga 4 desimal jika < 0,01).
-   */
-  formatRatio() {
-    if (this.num > 0n && this.mul(new Fraction(100n, 1n)).compare(Fraction.ONE) < 0) {
-      return this.formatID(4, false);
-    }
-    return this.formatID(2, true);
-  }
-
-  /**
-   * Format persentase Indonesia (contoh: "100%", "66,7%").
-   */
-  formatPercent() {
-    return `${this.mul(new Fraction(100n, 1n)).formatID(1, false)}%`;
-  }
-
-  /**
-   * Representasi pecahan ringkas yang mudah dibaca (contoh: "⅔", "3/7", atau "37,5%").
-   */
-  formatPrettyFraction() {
-    const key = `${this.num}/${this.den}`;
-    if (VULGAR_FRACTIONS[key]) {
-      return VULGAR_FRACTIONS[key];
-    }
-    if (this.den <= 100n) {
-      return key;
-    }
-    return `${this.formatPercent()} (${this.formatID(3, false)})`;
-  }
-}
-
-Fraction.ZERO = new Fraction(0n, 1n);
-Fraction.ONE = new Fraction(1n, 1n);
-
 /* Palet kategori berbasis kombinasi warna #16115E, #3730AA, #FF653F, #FFC85C */
 const PALETTE = [
   "#3730AA",
@@ -242,44 +11,6 @@ const PALETTE = [
   "#F59E0B",
   "#5A5599"
 ];
-
-const PRESETS = {
-  classic: {
-    capacity: "50",
-    items: [
-      { name: "Barang A", value: "60", weight: "10" },
-      { name: "Barang B", value: "100", weight: "20" },
-      { name: "Barang C", value: "120", weight: "30" }
-    ]
-  },
-  fraction: {
-    capacity: "15/2",
-    items: [
-      { name: "Emas Bubuk", value: "45", weight: "5/2" },
-      { name: "Rempah Pilihan", value: "28", weight: "7/2" },
-      { name: "Kopi Arabika", value: "18", weight: "3" },
-      { name: "Gula Aren", value: "12", weight: "4" }
-    ]
-  },
-  overflow: {
-    capacity: "40",
-    items: [
-      { name: "Laptop", value: "180", weight: "12" },
-      { name: "Kamera", value: "150", weight: "15" },
-      { name: "Drone", value: "160", weight: "20" },
-      { name: "Headphone", value: "90", weight: "10" },
-      { name: "Powerbank", value: "50", weight: "8" }
-    ]
-  },
-  fitall: {
-    capacity: "100",
-    items: [
-      { name: "Buku Teks", value: "80", weight: "20" },
-      { name: "Tablet", value: "150", weight: "15" },
-      { name: "Alat Tulis", value: "40", weight: "10" }
-    ]
-  }
-};
 
 const DEFAULT_HINT_HTML =
   'Barang dapat dipecah menjadi bagian lebih kecil. Nilai dan berat harus lebih dari 0. Tekan <kbd class="kbd">Enter</kbd> untuk langsung menghitung.';
@@ -299,18 +30,27 @@ const dom = {
   calculateBtn: document.getElementById("calculate-btn"),
   resetBtn: document.getElementById("reset-btn"),
   formFeedback: document.getElementById("form-feedback"),
+  solutionHeading: document.getElementById("solution-heading"),
   solutionStatus: document.getElementById("solution-status"),
   solutionStatusText: document.getElementById("solution-status-text"),
+  strategyTabs: Array.from(document.querySelectorAll("[data-strategy]")),
   heroMetric: document.getElementById("hero-metric"),
+  heroMetricLabel: document.getElementById("hero-metric-label"),
   totalValue: document.getElementById("total-value"),
   totalValueCaption: document.getElementById("total-value-caption"),
+  strategyCompareGrid: document.getElementById("strategy-compare-grid"),
   weightUsed: document.getElementById("weight-used"),
   itemsSelected: document.getElementById("items-selected"),
   capacityPercent: document.getElementById("capacity-percent"),
   capacityBar: document.getElementById("capacity-bar"),
   barTooltip: document.getElementById("bar-tooltip"),
+  selectionHeading: document.getElementById("selection-heading"),
+  selectionSub: document.getElementById("selection-sub"),
   selectedItemsList: document.getElementById("selected-items-list"),
   fractionalNote: document.getElementById("fractional-note"),
+  traceSubtitle: document.getElementById("trace-subtitle"),
+  traceStrategyBadge: document.getElementById("trace-strategy-badge"),
+  traceHeaderCols: Array.from(document.querySelectorAll(".trace-table th[data-col]")),
   traceTableBody: document.getElementById("trace-table-body"),
   toastRegion: document.getElementById("toast-region"),
   navLinks: Array.from(document.querySelectorAll(".nav-link"))
@@ -318,6 +58,7 @@ const dom = {
 
 let rowSequence = 0;
 let toastTimer = null;
+let activeStrategy = "density";
 
 function getPaletteColor(index) {
   return PALETTE[index % PALETTE.length];
@@ -479,8 +220,7 @@ function handleLiveInputChange() {
   if (dom.autoCalcCheckbox.checked) {
     const silent = tryCollectValidInputs();
     if (silent) {
-      const solution = solveFractionalKnapsack(silent.capacity, silent.items);
-      renderSolution(silent.capacity, solution, false);
+      renderAllWithStrategy(silent.capacity, silent.items, false);
       return;
     }
   }
@@ -745,88 +485,6 @@ function showUndoToast(message, onUndo) {
 }
 
 /* --------------------------------------------------------------------------
-   Greedy Fractional Knapsack Algorithm (Exact BigInt Fraction)
-   -------------------------------------------------------------------------- */
-function solveFractionalKnapsack(capacity, items) {
-  const ranked = items
-    .map((item, index) => ({
-      ...item,
-      originalIndex: index,
-      ratio: item.value.div(item.weight)
-    }))
-    .sort((a, b) => {
-      const cmp = b.ratio.compare(a.ratio);
-      return cmp !== 0 ? cmp : a.originalIndex - b.originalIndex;
-    });
-
-  let remaining = capacity;
-  let totalValue = Fraction.ZERO;
-  let totalWeightUsed = Fraction.ZERO;
-  const selections = [];
-  const trace = [];
-  let fractionalPick = null;
-
-  ranked.forEach((item, rankIdx) => {
-    let fraction = Fraction.ZERO;
-    let weightTaken = Fraction.ZERO;
-    let valueTaken = Fraction.ZERO;
-    let decision = "skipped";
-    let colorIndex = -1;
-
-    if (remaining.gtZero()) {
-      if (item.weight.lte(remaining)) {
-        fraction = Fraction.ONE;
-        weightTaken = item.weight;
-        valueTaken = item.value;
-        remaining = remaining.sub(weightTaken);
-        decision = "full";
-      } else {
-        fraction = remaining.div(item.weight);
-        weightTaken = remaining;
-        valueTaken = item.value.mul(fraction);
-        remaining = Fraction.ZERO;
-        decision = "partial";
-        fractionalPick = { item, fraction, weightTaken, valueTaken };
-      }
-
-      totalValue = totalValue.add(valueTaken);
-      totalWeightUsed = totalWeightUsed.add(weightTaken);
-      colorIndex = selections.length;
-
-      selections.push({
-        rank: rankIdx + 1,
-        item,
-        fraction,
-        weightTaken,
-        valueTaken,
-        colorIndex
-      });
-    }
-
-    trace.push({
-      rank: rankIdx + 1,
-      item,
-      fraction,
-      weightTaken,
-      valueTaken,
-      remainingAfter: remaining,
-      decision,
-      colorIndex
-    });
-  });
-
-  return {
-    totalValue,
-    totalWeightUsed,
-    remainingCapacity: remaining,
-    selections,
-    trace,
-    fractionalPick,
-    totalItemCount: items.length
-  };
-}
-
-/* --------------------------------------------------------------------------
    Input Collection & Validation
    -------------------------------------------------------------------------- */
 function tryCollectValidInputs() {
@@ -991,8 +649,11 @@ function createDecisionIcon(decision) {
   return svg;
 }
 
-function renderTraceTable(trace) {
+function renderTraceTable(trace, criterionCol = "ratio") {
   dom.traceTableBody.innerHTML = "";
+  dom.traceHeaderCols.forEach((th) => {
+    th.classList.toggle("is-criterion-col", Boolean(criterionCol) && th.dataset.col === criterionCol);
+  });
 
   if (!trace || trace.length === 0) {
     const tr = document.createElement("tr");
@@ -1033,16 +694,19 @@ function renderTraceTable(trace) {
     // Nilai
     const tdVal = document.createElement("td");
     tdVal.className = "num-col mono-num";
+    if (criterionCol === "value") tdVal.classList.add("is-criterion-col");
     tdVal.textContent = step.item.value.formatID(4, false);
 
     // Berat
     const tdWt = document.createElement("td");
     tdWt.className = "num-col mono-num";
+    if (criterionCol === "weight") tdWt.classList.add("is-criterion-col");
     tdWt.textContent = step.item.weight.formatID(4, false);
 
     // Rasio
     const tdRatio = document.createElement("td");
     tdRatio.className = "num-col mono-num";
+    if (criterionCol === "ratio") tdRatio.classList.add("is-criterion-col");
     tdRatio.textContent = step.item.ratio.formatRatio();
 
     // Keputusan Greedy
@@ -1085,15 +749,82 @@ function renderTraceTable(trace) {
   });
 }
 
-function renderSolution(capacity, solution, animatePulse = true) {
+function syncStrategyTabs() {
+  dom.strategyTabs.forEach((btn) => {
+    const isSel = btn.dataset.strategy === activeStrategy;
+    btn.classList.toggle("is-active", isSel);
+    btn.setAttribute("aria-selected", String(isSel));
+  });
+}
+
+function renderStrategyComparison(allSolutions) {
+  dom.strategyCompareGrid.innerHTML = "";
+  const optimalVal = allSolutions ? allSolutions.density.totalValue : null;
+
+  STRATEGY_ORDER.forEach((key) => {
+    const meta = GREEDY_STRATEGIES[key];
+    const sol = allSolutions ? allSolutions[key] : null;
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "compare-card";
+    if (key === activeStrategy) card.classList.add("is-selected");
+
+    const name = document.createElement("span");
+    name.className = "compare-card-name";
+    name.textContent = meta.label.replace("Greedy by ", "");
+
+    const val = document.createElement("span");
+    val.className = "compare-card-val mono-num";
+    val.textContent = sol ? sol.totalValue.formatID(4, false) : "—";
+
+    card.append(name, val);
+
+    if (sol && optimalVal) {
+      const badge = document.createElement("span");
+      const isOpt = sol.totalValue.eq(optimalVal);
+      badge.className = `compare-badge ${isOpt ? "compare-badge-optimal" : "compare-badge-sub"} mono-num`;
+      if (isOpt) {
+        badge.textContent = "Optimal";
+      } else {
+        const diff = optimalVal.sub(sol.totalValue);
+        badge.textContent = `-${diff.formatID(4, false)}`;
+      }
+      card.appendChild(badge);
+    }
+
+    card.addEventListener("click", () => setActiveStrategy(key));
+    dom.strategyCompareGrid.appendChild(card);
+  });
+}
+
+function renderSolution(capacity, solution, optimalValue, animatePulse = true) {
   setStatus("calculated", "Terhitung");
+  syncStrategyTabs();
+
+  const meta = solution.strategy;
+  const isOptimal = solution.totalValue.eq(optimalValue);
+
+  dom.solutionHeading.textContent =
+    solution.strategyKey === "density" ? "Solusi Optimal" : `Hasil ${meta.label}`;
+  dom.heroMetricLabel.textContent = isOptimal
+    ? "TOTAL NILAI MAKSIMUM"
+    : `TOTAL NILAI (${meta.label.toUpperCase()})`;
 
   dom.totalValue.textContent = solution.totalValue.formatID(4, false);
-  if (solution.totalValue.den > 1n && solution.totalValue.den <= 1000n) {
+  if (!isOptimal) {
+    const diff = optimalValue.sub(solution.totalValue);
+    dom.totalValueCaption.textContent = `Selisih -${diff.formatID(4, false)} poin dibanding solusi optimal Greedy by Density (${optimalValue.formatID(4, false)}).`;
+  } else if (solution.totalValue.den > 1n && solution.totalValue.den <= 1000n) {
     dom.totalValueCaption.textContent = `Nilai pecahan eksak: ${solution.totalValue.num}/${solution.totalValue.den}.`;
   } else {
     dom.totalValueCaption.textContent = "Total nilai tertinggi sesuai kapasitas tas.";
   }
+
+  dom.selectionHeading.textContent =
+    solution.strategyKey === "density" ? "Isi Tas Optimal" : "Isi Tas Terpilih";
+  dom.selectionSub.textContent = meta.selectionNote;
+  dom.traceSubtitle.textContent = meta.traceNote;
+  dom.traceStrategyBadge.textContent = `${meta.label} · O(n log n)`;
 
   if (animatePulse) {
     dom.heroMetric.classList.remove("is-pulse");
@@ -1227,11 +958,16 @@ function renderSolution(capacity, solution, animatePulse = true) {
   }
 
   // Render full Greedy execution trace table
-  renderTraceTable(solution.trace);
+  renderTraceTable(solution.trace, solution.strategy.criterionCol);
 }
 
 function renderEmptySolution() {
   setStatus("pending", "Menunggu input");
+  syncStrategyTabs();
+  renderStrategyComparison(null);
+  dom.solutionHeading.textContent =
+    activeStrategy === "density" ? "Solusi Optimal" : `Hasil ${GREEDY_STRATEGIES[activeStrategy].label}`;
+  dom.heroMetricLabel.textContent = "TOTAL NILAI MAKSIMUM";
   dom.totalValue.textContent = "—";
   dom.totalValueCaption.textContent = "Masukkan kapasitas dan data barang untuk menghitung solusi optimal.";
   dom.weightUsed.textContent = "0 / 0";
@@ -1250,7 +986,30 @@ function renderEmptySolution() {
   dom.fractionalNote.textContent =
     "Tambahkan daftar barang dan kapasitas tas, lalu klik Hitung Solusi Optimal untuk menjalankan algoritma greedy.";
 
-  renderTraceTable([]);
+  renderTraceTable([], null);
+}
+
+function renderAllWithStrategy(capacity, items, animatePulse = true) {
+  const allSolutions = solveAllStrategies(capacity, items);
+  renderStrategyComparison(allSolutions);
+  renderSolution(
+    capacity,
+    allSolutions[activeStrategy],
+    allSolutions.density.totalValue,
+    animatePulse
+  );
+}
+
+function setActiveStrategy(strategyKey) {
+  if (!GREEDY_STRATEGIES[strategyKey]) return;
+  activeStrategy = strategyKey;
+  syncStrategyTabs();
+  const silent = tryCollectValidInputs();
+  if (silent) {
+    renderAllWithStrategy(silent.capacity, silent.items, true);
+  } else {
+    renderEmptySolution();
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1260,8 +1019,7 @@ function calculateAndRender(explicitClick = false) {
   const validated = validateAndCollectInputs();
   if (!validated) return;
 
-  const solution = solveFractionalKnapsack(validated.capacity, validated.items);
-  renderSolution(validated.capacity, solution, explicitClick);
+  renderAllWithStrategy(validated.capacity, validated.items, explicitClick);
 }
 
 function loadPreset(presetKey) {
@@ -1359,6 +1117,10 @@ function setupEventListeners() {
     btn.addEventListener("click", () => loadPreset(btn.dataset.preset));
   });
 
+  dom.strategyTabs.forEach((btn) => {
+    btn.addEventListener("click", () => setActiveStrategy(btn.dataset.strategy));
+  });
+
   dom.capacityInput.addEventListener("input", () => {
     setFieldError(dom.capacityInput, dom.capacityBox, dom.capacityError, "");
     handleLiveInputChange();
@@ -1399,8 +1161,7 @@ function setupEventListeners() {
     if (dom.autoCalcCheckbox.checked) {
       const silent = tryCollectValidInputs();
       if (silent) {
-        const solution = solveFractionalKnapsack(silent.capacity, silent.items);
-        renderSolution(silent.capacity, solution, true);
+        renderAllWithStrategy(silent.capacity, silent.items, true);
       }
     }
   });

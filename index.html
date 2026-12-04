@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="globals.css" />
   <link rel="stylesheet" href="style.css" />
+  <script src="knapsack-core.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -23,6 +24,7 @@
           <a href="#kalkulator" class="nav-link is-active" id="nav-calculator" aria-current="page">Kalkulator</a>
           <a href="#langkah-greedy" class="nav-link" id="nav-trace">Langkah Greedy</a>
           <a href="#cara-kerja" class="nav-link" id="nav-how-it-works">Cara Kerja</a>
+          <a href="illustrator.html" class="nav-link" id="nav-illustrator">Animasi Cara Kerja</a>
         </nav>
       </div>
     </header>
@@ -181,14 +183,39 @@
             </div>
           </div>
 
+          <!-- Greedy Strategy Selector -->
+          <div class="strategy-bar" role="tablist" aria-label="Pilih strategi algoritma greedy">
+            <button type="button" class="strategy-tab is-active" data-strategy="density" role="tab" aria-selected="true">
+              <span class="strategy-tab-title">Greedy by Density</span>
+              <span class="strategy-tab-sub">Rasio N/B</span>
+            </button>
+            <button type="button" class="strategy-tab" data-strategy="profit" role="tab" aria-selected="false">
+              <span class="strategy-tab-title">Greedy by Profit</span>
+              <span class="strategy-tab-sub">Nilai Tertinggi</span>
+            </button>
+            <button type="button" class="strategy-tab" data-strategy="weight" role="tab" aria-selected="false">
+              <span class="strategy-tab-title">Greedy by Weight</span>
+              <span class="strategy-tab-sub">Berat Teringan</span>
+            </button>
+          </div>
+
           <!-- Hero Metric: Max Total Value -->
           <div class="hero-metric" id="hero-metric">
-            <div class="hero-metric-label">TOTAL NILAI MAKSIMUM</div>
+            <div class="hero-metric-label" id="hero-metric-label">TOTAL NILAI MAKSIMUM</div>
             <div class="hero-metric-value-row">
               <span class="hero-metric-number mono-num" id="total-value">240</span>
               <span class="hero-metric-unit" id="total-value-unit">poin nilai</span>
             </div>
             <p class="hero-metric-caption" id="total-value-caption">Total nilai tertinggi sesuai kapasitas tas.</p>
+          </div>
+
+          <!-- 3-Strategy Side-by-Side Comparison -->
+          <div class="strategy-compare-block" aria-label="Perbandingan hasil ketiga strategi greedy">
+            <div class="compare-block-head">
+              <span class="section-label">Perbandingan 3 Strategi</span>
+              <span class="selection-sub">Klik kartu untuk lihat rincian</span>
+            </div>
+            <div class="strategy-compare-grid" id="strategy-compare-grid"></div>
           </div>
 
           <!-- Secondary KPIs -->
@@ -223,8 +250,8 @@
           <!-- Selected Items Breakdown -->
           <div class="selection-block">
             <div class="selection-header">
-              <h3 class="section-label">Isi Tas Optimal</h3>
-              <span class="selection-sub">Diurutkan sesuai prioritas greedy</span>
+              <h3 class="section-label" id="selection-heading">Isi Tas Optimal</h3>
+              <span class="selection-sub" id="selection-sub">Diurutkan sesuai prioritas greedy</span>
             </div>
             <div class="selected-items-list" id="selected-items-list" role="list"></div>
           </div>
@@ -253,11 +280,11 @@
           <div class="card-header trace-header">
             <div class="card-heading-group">
               <h2 class="card-title" id="trace-heading">Jejak Langkah Algoritma Greedy</h2>
-              <p class="card-subtitle">
+              <p class="card-subtitle" id="trace-subtitle">
                 Setiap barang diurutkan dari rasio <strong class="strong-inline">Nilai ÷ Berat</strong> tertinggi ke terendah, lalu dievaluasi satu per satu hingga tas penuh.
               </p>
             </div>
-            <span class="complexity-badge mono-num">Urutan Evaluasi · O(n log n)</span>
+            <span class="complexity-badge mono-num" id="trace-strategy-badge">Greedy by Density · O(n log n)</span>
           </div>
 
           <div class="table-scroll" role="region" aria-labelledby="trace-heading" tabindex="0">
@@ -266,9 +293,9 @@
                 <tr>
                   <th scope="col">Peringkat</th>
                   <th scope="col">Barang</th>
-                  <th scope="col" class="num-col">Nilai</th>
-                  <th scope="col" class="num-col">Berat</th>
-                  <th scope="col" class="num-col">Rasio (N/B)</th>
+                  <th scope="col" class="num-col" data-col="value">Nilai</th>
+                  <th scope="col" class="num-col" data-col="weight">Berat</th>
+                  <th scope="col" class="num-col" data-col="ratio">Rasio (N/B)</th>
                   <th scope="col">Keputusan Greedy</th>
                   <th scope="col" class="num-col">Nilai Diperoleh</th>
                   <th scope="col" class="num-col">Sisa Kapasitas</th>
